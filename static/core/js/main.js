@@ -136,40 +136,40 @@ document.addEventListener("DOMContentLoaded", function () {
       caseStudyUrl: ""
     },
     gsms: {
-      title: "GSMS — Gymnasium Management System",
+      title: "GSMS — General Store Management System",
       category: "Web & AI Application",
       status: "Live in Production",
       statusClass: "",
       image: "/static/core/images/projects/gsms.svg",
       description:
-        "Production Django web application for complete gym member management, subscriptions, attendance, and billing workflows, deployed with PostgreSQL.",
+        "Enterprise-style Django retail and general store management system spanning 13 feature apps and 51 PostgreSQL database models across 127 URL routes—handling products, inventory with low-stock & expiry alerts, purchases, sales, customer/supplier ledgers, income/expense tracking, and automated profit calculation.",
       highlights: [
-        "End-to-end gym member profiles & subscription tracking",
-        "Daily member attendance monitoring",
-        "Automated billing & payment workflows",
-        "Production PostgreSQL database architecture"
+        "13 Django feature apps, 51 PostgreSQL models & 127 URL routes",
+        "Product & inventory management with low-stock & expiry alerts",
+        "Purchases, sales, customer khata & supplier ledger tracking",
+        "Income/expense accounting, automated profit calculation & 42 Admin modules"
       ],
-      tech: ["Python", "Django", "PostgreSQL", "HTML/CSS/JS"],
+      tech: ["Python", "Django", "PostgreSQL", "Tailwind CSS", "JavaScript"],
       liveUrl: "https://faizansoft.site",
       repoUrl: "https://github.com/MFaizan108/GSMS-Django-Project",
       caseStudyUrl: "/projects/gsms/"
     },
     faizanmart: {
-      title: "FaizanMart — Full-Stack E-Commerce Platform",
+      title: "FaizanMart — Multi-Vendor E-Commerce Marketplace",
       category: "Web & AI Application",
-      status: "Production Storefront",
+      status: "Production Marketplace",
       statusClass: "",
       image: "https://res.cloudinary.com/whiujqq9/image/upload/v1/media/projects/thumbnails/faizanmart-logo_2_1_bnz9ak",
       fallbackImage: "/static/core/images/projects/faizanmart.svg",
       description:
-        "End-to-end Django e-commerce store built for Faizan Electronics featuring product catalog, cart & order management, automated email verification, and Cash on Delivery (COD) merchant receipt generation.",
+        "Full-scale multi-vendor marketplace built with Django REST Framework (19 Django apps, 55 database models, 7 user roles), featuring Elasticsearch typo-tolerant search, real-time WebSocket chat (Django Channels), Celery + Redis background workers, Stripe/JazzCash/EasyPaisa/COD payments, and a local Qwen 2.5 (Ollama) AI shopping assistant.",
       highlights: [
-        "Complete product catalog with categories & inventory",
-        "Shopping cart & order management workflows",
-        "Automated email verification & notifications",
-        "Cash on Delivery (COD) merchant receipt generation"
+        "19 Django apps, 55 models & 7 role-based access levels with per-vendor order splitting",
+        "Elasticsearch typo-tolerant search & multi-warehouse inventory tracking",
+        "Django Channels JWT WebSocket live chat & Celery + Redis background workers",
+        "Stripe, JazzCash, EasyPaisa & COD payments + Qwen 2.5 (Ollama) AI shopping assistant"
       ],
-      tech: ["Python", "Django", "SQLite/PostgreSQL", "Bootstrap/JS"],
+      tech: ["Python", "DRF", "PostgreSQL", "Redis", "Elasticsearch", "Celery", "Docker"],
       liveUrl: "https://faizanmart.duckdns.org/",
       repoUrl: "",
       caseStudyUrl: "/projects/faizanmart-multi-vendor-e-commerce-marketplace/"
@@ -437,7 +437,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("contactForm");
   if (!form) return;
 
-  var RECIPIENT = "fm345926@gmail.com";
+  var RECIPIENT = "muhammadfaizanurrahman.08@gmail.com";
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
