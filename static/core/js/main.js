@@ -430,45 +430,217 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// --- Static-site contact form handoff -------------------------------------
-// This site is exported to a static host with no backend. Submitting hands
-// off to the visitor's own email client with a native mailto: fallback.
+// --- Web3Forms direct AJAX email delivery & toast notifications ------------
 document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("contactForm");
   if (!form) return;
 
-  var RECIPIENT = "muhammadfaizanurrahman.08@gmail.com";
+  var submitBtn = document.getElementById("contactSubmitBtn");
+  var btnLabel = submitBtn ? submitBtn.querySelector(".btn-label") : null;
+  var inlineStatus = document.getElementById("contactFormStatus");
+  var toastContainer = document.getElementById("toastContainer");
 
-  form.addEventListener("submit", function (e) {
+  var WEB3FORMS_URL = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = "e9bcdf69-8ef7-4140-9de6-b641fb091489";
+  var FALLBACK_EMAIL = "muhammadfaizanurrahman.08@gmail.com";
+  var TOAST_DURATION_MS = 5000;
+
+  function setLoading(isLoading) {
+    if (!submitBtn) return;
+    submitBtn.disabled = isLoading;
+    submitBtn.classList.toggle("is-loading", isLoading);
+    if (btnLabel) {
+      btnLabel.textContent = isLoading ? "Sending..." : "Send Message";
+    }
+  }
+
+  function showInlineStatus(type, text, includeFallback) {
+    if (!inlineStatus) return;
+    inlineStatus.className = "form-status form-status-" + type;
+    inlineStatus.innerHTML = "";
+
+    var iconWrap = document.createElement("span");
+    iconWrap.className = "form-status-icon";
+    iconWrap.setAttribute("aria-hidden", "true");
+    if (type === "success") {
+      iconWrap.innerHTML =
+        '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5L8.2 14.2L15.5 6.5"/></svg>';
+    } else {
+      iconWrap.innerHTML =
+        '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><line x1="10" y1="6.5" x2="10" y2="10.5"/><circle cx="10" cy="13.8" r="0.6" fill="currentColor"/></svg>';
+    }
+
+    var textSpan = document.createElement("span");
+    textSpan.textContent = text;
+    if (includeFallback) {
+      textSpan.appendChild(document.createTextNode(" You can also email directly at "));
+      var mailLink = document.createElement("a");
+      mailLink.href = "mailto:" + FALLBACK_EMAIL;
+      mailLink.textContent = FALLBACK_EMAIL;
+      textSpan.appendChild(mailLink);
+      textSpan.appendChild(document.createTextNode("."));
+    }
+
+    inlineStatus.appendChild(iconWrap);
+    inlineStatus.appendChild(textSpan);
+    inlineStatus.hidden = false;
+  }
+
+  function showToast(type, title, message, includeFallback) {
+    if (!toastContainer) {
+      toastContainer = document.createElement("div");
+      toastContainer.className = "toast-container";
+      toastContainer.id = "toastContainer";
+      toastContainer.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastContainer);
+    }
+
+    var toast = document.createElement("div");
+    toast.className = "toast toast-" + type;
+    toast.setAttribute("role", type === "error" ? "alert" : "status");
+
+    var iconBox = document.createElement("div");
+    iconBox.className = "toast-icon";
+    iconBox.setAttribute("aria-hidden", "true");
+    if (type === "success") {
+      iconBox.innerHTML =
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="toast-check-path" d="M5 13l4.5 4.5L19 7"/></svg>';
+    } else {
+      iconBox.innerHTML =
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16.2" r="0.8" fill="currentColor"/></svg>';
+    }
+
+    var body = document.createElement("div");
+    body.className = "toast-body";
+
+    var titleEl = document.createElement("div");
+    titleEl.className = "toast-title";
+    titleEl.textContent = title;
+
+    var msgEl = document.createElement("div");
+    msgEl.className = "toast-message";
+    msgEl.textContent = message;
+
+    if (includeFallback) {
+      msgEl.appendChild(document.createTextNode(" Or email "));
+      var link = document.createElement("a");
+      link.href = "mailto:" + FALLBACK_EMAIL;
+      link.textContent = FALLBACK_EMAIL;
+      msgEl.appendChild(link);
+      msgEl.appendChild(document.createTextNode("."));
+    }
+
+    body.appendChild(titleEl);
+    body.appendChild(msgEl);
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "toast-close";
+    closeBtn.setAttribute("aria-label", "Dismiss notification");
+    closeBtn.innerHTML = "&times;";
+
+    var progress = document.createElement("div");
+    progress.className = "toast-progress";
+    progress.style.animationDuration = TOAST_DURATION_MS + "ms";
+
+    toast.appendChild(iconBox);
+    toast.appendChild(body);
+    toast.appendChild(closeBtn);
+    toast.appendChild(progress);
+    toastContainer.appendChild(toast);
+
+    var dismissed = false;
+    var timer = setTimeout(dismiss, TOAST_DURATION_MS);
+
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+      clearTimeout(timer);
+      toast.classList.add("is-leaving");
+      setTimeout(function () {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 240);
+    }
+
+    closeBtn.addEventListener("click", dismiss);
+  }
+
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
+
+    var botcheck = form.querySelector('[name="botcheck"]');
+    if (botcheck && botcheck.checked) {
+      return;
+    }
 
     var name = form.querySelector('[name="name"]').value.trim();
     var email = form.querySelector('[name="email"]').value.trim();
-    var subject = form.querySelector('[name="subject"]').value.trim();
+    var userSubject = form.querySelector('[name="subject"]').value.trim();
     var message = form.querySelector('[name="message"]').value.trim();
 
-    var mailSubject = "Portfolio contact (FaizanSoft Labs): " + (subject || "New message");
-    var mailBody = "From: " + name + " <" + email + ">\n\n" + message;
+    if (!name || !email || !message) {
+      showInlineStatus("error", "Please fill in your name, email, and message.", false);
+      return;
+    }
 
-    var mailtoUrl =
-      "mailto:" + RECIPIENT +
-      "?subject=" + encodeURIComponent(mailSubject) +
-      "&body=" + encodeURIComponent(mailBody);
+    var payload = {
+      access_key: ACCESS_KEY,
+      name: name,
+      email: email,
+      subject: "[FaizanSoft Labs Portfolio] " + (userSubject || "New Inquiry"),
+      message: message,
+      from_name: "FaizanSoft Labs Portfolio",
+      botcheck: false
+    };
 
-    showFormMessage(
-      "success",
-      "Thanks for reaching out! Your email app should now open with your message pre-filled \u2014 hit send there to reach me."
-    );
-    window.location.href = mailtoUrl;
+    if (inlineStatus) {
+      inlineStatus.hidden = true;
+    }
+    setLoading(true);
+
+    try {
+      var response = await fetch(WEB3FORMS_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      var data = null;
+      try {
+        data = await response.json();
+      } catch (_) {
+        data = null;
+      }
+
+      if (response.ok && data && data.success) {
+        form.reset();
+        showInlineStatus(
+          "success",
+          "Message delivered! Thanks for reaching out — Faizan will get back to you shortly.",
+          false
+        );
+        showToast(
+          "success",
+          "Message Sent Successfully!",
+          "Thanks for reaching out — Faizan will get back to you shortly.",
+          false
+        );
+      } else {
+        var apiError =
+          (data && data.message) ||
+          "Unable to send your message right now (HTTP " + response.status + ").";
+        showInlineStatus("error", apiError, true);
+        showToast("error", "Message Could Not Be Sent", apiError, true);
+      }
+    } catch (err) {
+      var networkMsg = "Network error — please check your internet connection and try again.";
+      showInlineStatus("error", networkMsg, true);
+      showToast("error", "Connection Error", networkMsg, true);
+    } finally {
+      setLoading(false);
+    }
   });
-
-  function showFormMessage(type, text) {
-    var existing = form.parentElement.querySelector(".alert");
-    if (existing) existing.remove();
-
-    var alertEl = document.createElement("div");
-    alertEl.className = "alert alert-" + type;
-    alertEl.textContent = text;
-    form.parentElement.insertBefore(alertEl, form);
-  }
 });

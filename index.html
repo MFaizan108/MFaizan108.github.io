@@ -541,12 +541,19 @@
       Have a web app, AI tool, automation pipeline, or Unity 6 game in mind? Get in touch with FaizanSoft Labs.
     </p>
     <div class="contact-grid">
-      <form class="card contact-form fade-in" method="post" action="mailto:muhammadfaizanurrahman.08@gmail.com" enctype="text/plain" id="contactForm">
+      <form class="card contact-form fade-in" method="POST" action="https://api.web3forms.com/submit" id="contactForm">
+        <input type="hidden" name="access_key" value="e9bcdf69-8ef7-4140-9de6-b641fb091489">
+        <input type="hidden" name="from_name" value="FaizanSoft Labs Portfolio">
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
         <input type="text" name="name" placeholder="Your name" class="form-input" maxlength="120" required id="id_name">
         <input type="email" name="email" placeholder="you@example.com" class="form-input" maxlength="254" required id="id_email">
         <input type="text" name="subject" placeholder="What's this about?" class="form-input" maxlength="200" required id="id_subject">
         <textarea name="message" cols="40" rows="6" placeholder="Tell me about your project..." class="form-input" required id="id_message"></textarea>
-        <button type="submit" class="btn btn-primary">Send Message</button>
+        <button type="submit" class="btn btn-primary contact-submit-btn" id="contactSubmitBtn">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Send Message</span>
+        </button>
+        <div class="form-status" id="contactFormStatus" role="status" aria-live="polite" hidden></div>
       </form>
       <div class="contact-info card fade-in">
         <p><strong>Brand:</strong> FaizanSoft Labs</p>
@@ -597,6 +604,8 @@
     </div>
   </div>
 </footer>
+
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
 <script src="/static/core/js/main.js"></script>
 </body>
