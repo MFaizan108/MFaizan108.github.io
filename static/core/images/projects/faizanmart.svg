@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="FaizanMart — Full-Stack E-Commerce Platform">
+  <defs>
+    <radialGradient id="fm1" cx="240" cy="140" r="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fm2" cx="960" cy="500" r="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fmAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0e17"/>
+  <rect width="1200" height="630" fill="url(#fm1)"/>
+  <rect width="1200" height="630" fill="url(#fm2)"/>
+  <rect x="56" y="56" width="1088" height="518" rx="32" fill="#131a2a" fill-opacity="0.92" stroke="#223049" stroke-width="2"/>
+  <rect x="56" y="56" width="1088" height="7" rx="3" fill="url(#fmAccent)"/>
+  <g transform="translate(110, 128)">
+    <rect width="96" height="96" rx="24" fill="#0f1420" stroke="url(#fmAccent)" stroke-width="2.5"/>
+    <path d="M26 32H34L41 62H70L76 40H37" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="44" cy="74" r="5" fill="#3b82f6"/>
+    <circle cx="67" cy="74" r="5" fill="#22d3ee"/>
+  </g>
+  <text x="232" y="182" fill="#e6ebf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="60" font-weight="800" letter-spacing="-1">FaizanMart</text>
+  <text x="234" y="218" fill="#60a5fa" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="600">FULL-STACK DJANGO E-COMMERCE • FAIZAN ELECTRONICS</text>
+  <text x="110" y="318" fill="#e6ebf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">End-to-End Online Storefront</text>
+  <text x="110" y="370" fill="#93a1bd" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25">Product catalog, cart &amp; order management, email verification &amp; COD receipts.</text>
+  <g transform="translate(110, 430)" font-family="system-ui, sans-serif" font-size="20" font-weight="600">
+    <rect width="230" height="52" rx="26" fill="#0f1420" stroke="#223049"/>
+    <text x="115" y="33" text-anchor="middle" fill="#67e8f9">Product Catalog</text>
+    <rect x="250" width="230" height="52" rx="26" fill="#0f1420" stroke="#223049"/>
+    <text x="365" y="33" text-anchor="middle" fill="#93c5fd">Cart &amp; Orders</text>
+    <rect x="500" width="240" height="52" rx="26" fill="#0f1420" stroke="#223049"/>
+    <text x="620" y="33" text-anchor="middle" fill="#86efac">Email Verification</text>
+    <rect x="760" width="220" height="52" rx="26" fill="#0f1420" stroke="#223049"/>
+    <text x="870" y="33" text-anchor="middle" fill="#fcd34d">COD Receipts</text>
+  </g>
+</svg>

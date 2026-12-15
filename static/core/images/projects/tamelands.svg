@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="TameLands — 3D Survival and Creature Taming Game">
+  <defs>
+    <radialGradient id="tl1" cx="260" cy="140" r="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10b981" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#07111a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tl2" cx="940" cy="500" r="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#07111a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tlAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#07111a"/>
+  <rect width="1200" height="630" fill="url(#tl1)"/>
+  <rect width="1200" height="630" fill="url(#tl2)"/>
+  <rect x="56" y="56" width="1088" height="518" rx="32" fill="#0f1c29" fill-opacity="0.90" stroke="#1f3a4d" stroke-width="2"/>
+  <rect x="56" y="56" width="1088" height="7" rx="3" fill="url(#tlAccent)"/>
+  <!-- Atmospheric Mountain / Wildlife Silhouette on right -->
+  <path d="M680 480L800 310L890 400L980 260L1110 480H680Z" fill="#10b981" fill-opacity="0.12"/>
+  <path d="M740 480L860 350L950 430L1040 310L1120 480H740Z" fill="#22d3ee" fill-opacity="0.12"/>
+  <!-- Unity 6 Badge -->
+  <g transform="translate(888, 108)">
+    <rect width="204" height="44" rx="22" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="102" y="28" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="17" font-weight="800">UNITY 6 • 3D GAME</text>
+  </g>
+  <!-- Emblem Icon -->
+  <g transform="translate(110, 118)">
+    <rect width="96" height="96" rx="24" fill="#0a1622" stroke="url(#tlAccent)" stroke-width="2.5"/>
+    <path d="M48 22L68 38L60 72H36L28 38L48 22Z" stroke="#34d399" stroke-width="3.5" fill="#10b981" fill-opacity="0.16"/>
+    <circle cx="40" cy="46" r="4" fill="#22d3ee"/>
+    <circle cx="56" cy="46" r="4" fill="#22d3ee"/>
+    <path d="M44 56L48 61L52 56" stroke="#e6ebf5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="232" y="168" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">OPEN-WORLD SURVIVAL &amp; CREATURE TAMING</text>
+  <text x="232" y="220" fill="#f0fdf4" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">TameLands</text>
+  <text x="110" y="314" fill="#e6ebf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="800">First-Person Survival, Inventory &amp; Custom Creatures</text>
+  <text x="110" y="366" fill="#94b3c7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23">Aquatic Reptile, Feathered Raptor &amp; Snowy Horned Owl (Whiol) with rigged FPS systems.</text>
+  <!-- Hotbar Preview Strip -->
+  <g transform="translate(110, 424)" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    <rect width="236" height="54" rx="14" fill="#0a1622" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="118" y="33" text-anchor="middle" fill="#6ee7b7">3D Rigged FPS</text>
+    <rect x="254" width="248" height="54" rx="14" fill="#0a1622" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="378" y="33" text-anchor="middle" fill="#67e8f9">Drag-Drop Hotbar</text>
+    <rect x="520" width="244" height="54" rx="14" fill="#0a1622" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="642" y="33" text-anchor="middle" fill="#93c5fd">Creature Taming</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Arrow Out 3D — Casual Android Puzzle-Action Game">
+  <defs>
+    <radialGradient id="ao1" cx="240" cy="140" r="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ao2" cx="960" cy="500" r="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a855f7" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aoAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0e17"/>
+  <rect width="1200" height="630" fill="url(#ao1)"/>
+  <rect width="1200" height="630" fill="url(#ao2)"/>
+  <rect x="56" y="56" width="1088" height="518" rx="32" fill="#131a2a" fill-opacity="0.92" stroke="#223049" stroke-width="2"/>
+  <rect x="56" y="56" width="1088" height="7" rx="3" fill="url(#aoAccent)"/>
+  <!-- Unity 6 Badge -->
+  <g transform="translate(868, 108)">
+    <rect width="224" height="44" rx="22" fill="#a855f7" fill-opacity="0.18" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="112" y="28" text-anchor="middle" fill="#e9d5ff" font-family="system-ui, sans-serif" font-size="17" font-weight="800">UNITY 6 • ANDROID 3D</text>
+  </g>
+  <!-- 3D Arrow Tile Icon -->
+  <g transform="translate(110, 118)">
+    <rect width="96" height="96" rx="24" fill="#0f1420" stroke="url(#aoAccent)" stroke-width="2.5"/>
+    <rect x="22" y="22" width="52" height="52" rx="12" fill="#22d3ee" fill-opacity="0.15" stroke="#22d3ee" stroke-width="2.5"/>
+    <path d="M36 48H60M60 48L50 38M60 48L50 58" stroke="#e6ebf5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="232" y="168" fill="#67e8f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">3D PUZZLE-ACTION ANDROID GAME</text>
+  <text x="232" y="220" fill="#e6ebf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="900" letter-spacing="-1">Arrow Out 3D</text>
+  <text x="110" y="314" fill="#e6ebf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="800">Progressive 3D Puzzle Mechanics</text>
+  <text x="110" y="366" fill="#93a1bd" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23">Casual Unity 6 Android puzzle-action experience with crisp touch controls.</text>
+  <g transform="translate(110, 424)" font-family="system-ui, sans-serif" font-size="18" font-weight="700">
+    <rect width="232" height="54" rx="27" fill="#22d3ee" fill-opacity="0.16" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="116" y="33" text-anchor="middle" fill="#67e8f9">Progressive Levels</text>
+    <rect x="252" width="238" height="54" rx="27" fill="#a855f7" fill-opacity="0.16" stroke="#c084fc" stroke-opacity="0.45"/>
+    <text x="371" y="33" text-anchor="middle" fill="#e9d5ff">Touch-Optimized</text>
+    <rect x="510" width="246" height="54" rx="27" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="633" y="33" text-anchor="middle" fill="#6ee7b7">Android Pipeline</text>
+  </g>
+</svg>

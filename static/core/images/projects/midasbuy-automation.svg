@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Midasbuy Automation System">
+  <defs>
+    <radialGradient id="mb1" cx="250" cy="140" r="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f59e0b" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mb2" cx="960" cy="520" r="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mbAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0e17"/>
+  <rect width="1200" height="630" fill="url(#mb1)"/>
+  <rect width="1200" height="630" fill="url(#mb2)"/>
+  <rect x="56" y="56" width="1088" height="518" rx="32" fill="#131a2a" fill-opacity="0.92" stroke="#223049" stroke-width="2"/>
+  <rect x="56" y="56" width="1088" height="7" rx="3" fill="url(#mbAccent)"/>
+  <!-- Bolt / Automation Icon -->
+  <g transform="translate(110, 124)">
+    <rect width="96" height="96" rx="24" fill="#0f1420" stroke="url(#mbAccent)" stroke-width="2.5"/>
+    <path d="M53 20L28 53H47L43 76L68 43H49L53 20Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <text x="232" y="170" fill="#fbbf24" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">AWS EC2 • CLOUD AUTOMATION ENGINE</text>
+  <text x="232" y="218" fill="#e6ebf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">Midasbuy Automation System</text>
+  <text x="110" y="314" fill="#e6ebf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="42" font-weight="800">Automated Top-Up &amp; Transaction Pipeline</text>
+  <text x="110" y="366" fill="#93a1bd" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24">Cloud-hosted Python workflow engine verified on Ubuntu Linux &amp; AWS EC2.</text>
+  <g transform="translate(110, 424)" font-family="system-ui, sans-serif" font-size="19" font-weight="700">
+    <rect width="230" height="54" rx="27" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="115" y="34" text-anchor="middle" fill="#fde68a">AWS EC2 Ubuntu</text>
+    <rect x="252" width="252" height="54" rx="27" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="378" y="34" text-anchor="middle" fill="#67e8f9">Python Automation</text>
+    <rect x="526" width="268" height="54" rx="27" fill="#3b82f6" fill-opacity="0.14" stroke="#60a5fa" stroke-opacity="0.45"/>
+    <text x="660" y="34" text-anchor="middle" fill="#93c5fd">Transaction Engine</text>
+  </g>
+</svg>
